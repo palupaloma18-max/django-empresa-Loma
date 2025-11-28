@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Nossos Produtos</h2>
+
+    <!-- Lista de Produtos -->
+    <div class="row">
+        {% for produto in produtos %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+
+                {% if produto.imagem %}
+                <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.produto }}">
+                {% else %}
+                <img src="{% static 'img/sem-imagem.png' %}" class="card-img-top" alt="Sem imagem">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <!-- Nome do produto -->
+                    <h5 class="card-title">{{ produto.produto }}</h5>
+
+                    <!-- Categoria -->
+                    <p class="card-text text-muted">
+                        Categoria: {{ produto.categoria }}
+                    </p>
+
+                    <!-- Descrição -->
+                    <p class="card-text">
+                        {{ produto.descricao|truncatewords:20 }}
+                    </p>
+
+                    <!-- Preço -->
+                    <p class="fw-bold">
+                        Preço: R$ {{ produto.valor }}
+                    </p>
+
+                    <!-- Botão de detalhes (caso você crie depois) -->
+                    <a href="#" class="btn btn-primary w-100 mt-2">Comprar</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">Nenhum produto encontrado.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

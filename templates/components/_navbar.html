@@ -1,0 +1,18 @@
+<nav class="menu">
+    <a href="{% url 'home' %}">Início</a>
+    
+    {% if user.is_authenticated %}
+        <a href="{% url 'funcionarios' %}">Funcionários</a>
+        <a href="{% url 'produtos' %}">Produtos</a>
+        <a href="{% url 'clientes' %}">Clientes</a>
+        <a href="{% url 'contatos' %}">Contato</a>
+
+        <!-- Saudação e logout -->
+        <span style="margin-left: 20px;">Olá, {{ user.username }}!</span>
+        <a href="{% url 'logout' %}" style="margin-left: 10px; color: red;">Sair</a>
+    {% else %}
+        <a href="{% url 'produtos' %}">Produtos</a>
+        <a href="{% url 'contatos' %}">Contato</a>
+        <a href="{% url 'login' %}" style="margin-left: 20px;">Login</a>
+    {% endif %}
+</nav>

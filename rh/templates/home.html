@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block content %}
+    
+<div class="container mt-4">
+    
+    <h2 class="text-center mb-4">Confira os produtos em promoção</h2>
+
+    {% if products %}
+    <div class="row">
+        {% for product in products %}
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+
+            <div class="card shadow-sm">
+
+                <!-- Imagem -->
+                {% if product.imagem %}
+                    <img src="{{ product.imagem.url }}" class="card-img-top" alt="{{ product.produto }}">
+                {% else %}
+                    <img src="{% static 'images/placeholder.png' %}" class="card-img-top" alt="Sem imagem">
+                {% endif %}
+
+                <div class="card-body">
+                    
+                    <!-- Nome -->
+                    <h5 class="card-title">{{ product.produto }}</h5>
+
+                    <!-- Descrição -->
+                    <p class="card-text text-muted">
+                        {{ product.descricao|default:"Sem descrição cadastrada." }}
+                    </p>
+
+                    <!-- Preço -->
+                    <p class="fw-bold">
+                        R$ {{ product.valor }}
+                    </p>
+
+                    <!-- Botão -->
+                    <a href="#" class="btn btn-dark w-100">
+                        Comprar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <p class="text-center text-muted mt-5">Nenhum produto em promoção no momento.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -10,7 +10,7 @@ urlpatterns = [
     path('contatos/', views.contatos, name='contatos'),
     path('login/', views.login_view, name='login'),       # login
     path('logout/', views.logout_view, name='logout'),    # logout
-
+    path('register/', views.register_view, name='register'),
 
    # A URL para a página do formulário
     # Ex: http://127.0.0.1:8000/contato/

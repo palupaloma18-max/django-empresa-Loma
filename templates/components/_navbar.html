@@ -1,18 +1,70 @@
-<nav class="menu">
-    <a href="{% url 'home' %}">Início</a>
-    
-    {% if user.is_authenticated %}
-        <a href="{% url 'funcionarios' %}">Funcionários</a>
-        <a href="{% url 'produtos' %}">Produtos</a>
-        <a href="{% url 'clientes' %}">Clientes</a>
-        <a href="{% url 'contatos' %}">Contato</a>
+<style>
+/* Navbar container */
+nav.menu {
+   /* azul escuro */
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
 
-        <!-- Saudação e logout -->
-        <span style="margin-left: 20px;">Olá, {{ user.username }}!</span>
-        <a href="{% url 'logout' %}" style="margin-left: 10px; color: red;">Sair</a>
-    {% else %}
-        <a href="{% url 'produtos' %}">Produtos</a>
-        <a href="{% url 'contatos' %}">Contato</a>
-        <a href="{% url 'login' %}" style="margin-left: 20px;">Login</a>
-    {% endif %}
+/* Links da navbar */
+nav.menu a {
+    color: #ecf0f1; /* branco suave */
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hover nos links */
+nav.menu a:hover {
+    background-color: #34495e; /* azul um pouco mais escuro */
+    color: #ffffff;
+}
+
+/* Saudação do usuário */
+nav.menu span {
+    color: #f1c40f; /* amarelo */
+    font-weight: bold;
+}
+
+/* Botão de logout */
+nav.menu a.logout {
+    color: #e74c3c; /* vermelho */
+}
+
+nav.menu a.logout:hover {
+    background-color: #c0392b;
+    color: #fff;
+}
+</style>
+
+<nav class="menu">
+    <div>
+        <a href="{% url 'home' %}">Início</a>
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'funcionarios' %}">Funcionários</a>
+            <a href="{% url 'produtos' %}">Produtos</a>
+            <a href="{% url 'clientes' %}">Clientes</a>
+            <a href="{% url 'contatos' %}">Contato</a>
+        {% else %}
+            <a href="{% url 'produtos' %}">Produtos</a>
+            <a href="{% url 'contatos' %}">Contato</a>
+        {% endif %}
+    </div>
+
+    <div>
+        {% if user.is_authenticated %}
+            <span>Olá, {{ user.username }}!</span>
+            <a href="{% url 'logout' %}" class="logout">Sair</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
 </nav>

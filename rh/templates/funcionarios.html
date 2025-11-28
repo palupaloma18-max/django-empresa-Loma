@@ -1,26 +1,114 @@
 {% extends "base.html" %}
-{% block title %}Funcionarios{% endblock %}
+{% load static %}
+
+{% block title %}Funcionários{% endblock %}
 
 {% block content %}
-    <h1> Funcionários</h1>
-    
+<h1 class="titulo-pagina">Funcionários</h1>
+
+<div class="funcionarios-container">
     {% for funcionario in funcionarios %}
     <section class="card-funcionario">
-        {% if funcionario.foto.url != null %}
-        <img src="{{ funcionario.foto.url }}" alt="Foto de {{funcionario.nome}}">
+        {% if funcionario.foto %}
+        <img class="foto-funcionario" src="{{ funcionario.foto.url }}" alt="Foto de {{funcionario.nome}}">
         {% else %}
-        <img src="/static/images/usuario-sem-imagem.png" alt="Foto padrão de usuário">
+        <img class="foto-funcionario" src="{% static 'images/usuario-sem-imagem.png' %}" alt="Foto padrão de usuário">
         {% endif %}
         <div class="info-funcionario">
-            <h4>{{funcionario.nome}}</h4>
-            <p>Cargo: {{funcionario.cargo}} </p>
-            <p>Departamento: {{funcionario.departamento}} </p>
-            <p>Data de Contratação: {{funcionario.data_contratacao}}</p>
-            {% if funcionario.status == True %}
-                <p>Situação: Ativo</p>
+            <h4>{{ funcionario.nome }}</h4>
+            <p><strong>Cargo:</strong> {{ funcionario.cargo }}</p>
+            <p><strong>Departamento:</strong> {{ funcionario.departamento }}</p>
+            <p><strong>Data de Contratação:</strong> {{ funcionario.data_contratacao }}</p>
+            {% if funcionario.status %}
+            <p class="status-ativo">Situação: Ativo</p>
+            {% else %}
+            <p class="status-inativo">Situação: Inativo</p>
             {% endif %}
         </div>
     </section>
     {% endfor %}
+</div>
 
+<style>
+/* Container geral */
+.funcionarios-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Título */
+.titulo-pagina {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Card do funcionário */
+.card-funcionario {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    width: 280px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.card-funcionario:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Foto do funcionário */
+.foto-funcionario {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #4CAF50;
+}
+
+/* Informações */
+.info-funcionario {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: #555;
+}
+
+.info-funcionario h4 {
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.info-funcionario p {
+    margin: 5px 0;
+}
+
+/* Status */
+.status-ativo {
+    color: green;
+    font-weight: bold;
+}
+
+.status-inativo {
+    color: red;
+    font-weight: bold;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .funcionarios-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
 {% endblock %}

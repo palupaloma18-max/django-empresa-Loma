@@ -8,13 +8,14 @@ from django.contrib.auth.decorators import login_required
 
 # Página inicial: apenas produtos em promoção
 def home(request):
-    # Pega todos os produtos em estoque
-    products = Produtos.objects.filter(em_estoque=True)
+    # Pega apenas os produtos em estoque **e** em promoção
+    products = Produtos.objects.filter(em_estoque=True, promocao=True)
 
     context = {
         'products': products  # o template espera "products"
     }
     return render(request, 'home.html', context)
+
 
 
 # Página de produtos: todos os produtos em estoque

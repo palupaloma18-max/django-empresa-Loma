@@ -5,47 +5,60 @@
 
 {% block content %}
 <div class="container mt-5">
-    <h2 class="text-center mb-4">Nossos Produtos</h2>
+
+    <h2 class="text-center mb-5 fw-bold" style="letter-spacing: 1px; color: #333;">
+        Nossos Produtos
+    </h2>
 
     <!-- Lista de Produtos -->
-    <div class="row">
+    <div class="row g-4">
         {% for produto in produtos %}
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+
+            <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
 
                 {% if produto.imagem %}
-                <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.produto }}">
+                <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.produto }}" style="height: 200px; object-fit: cover; transition: transform 0.3s;"
+                     onmouseover="this.style.transform='scale(1.05)';"
+                     onmouseout="this.style.transform='scale(1)';">
                 {% else %}
-                <img src="{% static 'img/sem-imagem.png' %}" class="card-img-top" alt="Sem imagem">
+                <img src="{% static 'img/sem-imagem.png' %}" class="card-img-top" alt="Sem imagem" style="height: 200px; object-fit: cover;">
                 {% endif %}
 
-                <div class="card-body">
-
+                <div class="card-body d-flex flex-column">
                     <!-- Nome do produto -->
-                    <h5 class="card-title">{{ produto.produto }}</h5>
+                    <h5 class="card-title fw-semibold">{{ produto.produto }}</h5>
 
                     <!-- Categoria -->
-                    <p class="card-text text-muted">
+                    <p class="card-text text-muted mb-1" style="font-size: 0.9rem;">
                         Categoria: {{ produto.categoria }}
                     </p>
 
                     <!-- Descrição -->
-                    <p class="card-text">
-                        {{ produto.descricao|truncatewords:20 }}
+                    <p class="card-text text-muted flex-grow-1" style="font-size: 0.9rem;">
+                        {{ produto.descricao|truncatewords:20|default:"Sem descrição disponível." }}
                     </p>
 
                     <!-- Preço -->
-                    <p class="fw-bold">
+                    <p class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">
                         Preço: R$ {{ produto.valor }}
                     </p>
 
-                    <!-- Botão de detalhes (caso você crie depois) -->
-                    <a href="#" class="btn btn-primary w-100 mt-2">Comprar</a>
+                    <!-- Botão de detalhes -->
+                    <a href="#" class="btn btn-dark w-100 fw-bold"
+                       style="transition: transform 0.2s, background-color 0.2s;"
+                       onmouseover="this.style.backgroundColor='#444'; this.style.transform='scale(1.05)';"
+                       onmouseout="this.style.backgroundColor='#000'; this.style.transform='scale(1)';">
+                        Comprar
+                    </a>
                 </div>
+
             </div>
         </div>
         {% empty %}
-        <p class="text-center">Nenhum produto encontrado.</p>
+        <p class="text-center text-muted mt-5" style="font-size: 1.1rem;">
+            Nenhum produto encontrado.
+        </p>
         {% endfor %}
     </div>
 </div>

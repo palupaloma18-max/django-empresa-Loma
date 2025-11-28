@@ -4,45 +4,46 @@
 {% block title %}Página Inicial{% endblock %}
 
 {% block content %}
-    
-<div class="container mt-4">
-    
-    <h2 class="text-center mb-4">Confira os produtos em promoção</h2>
+<div class="container mt-5">
+
+    <h2 class="text-center mb-5 fw-bold" style="letter-spacing: 1px; color: #333;">
+        Confira os produtos em promoção
+    </h2>
 
     {% if products %}
-    <div class="row">
+    <div class="row g-4">
         {% for product in products %}
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
 
-            <div class="card shadow-sm">
-
+            <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
                 <!-- Imagem -->
                 {% if product.imagem %}
-                    <img src="{{ product.imagem.url }}" class="card-img-top" alt="{{ product.produto }}">
+                    <img src="{{ product.imagem.url }}" class="card-img-top" alt="{{ product.produto }}" style="height: 200px; object-fit: cover;">
                 {% else %}
-                    <img src="{% static 'images/placeholder.png' %}" class="card-img-top" alt="Sem imagem">
+                    <img src="{% static 'images/placeholder.png' %}" class="card-img-top" alt="Sem imagem" style="height: 200px; object-fit: cover;">
                 {% endif %}
 
-                <div class="card-body">
-                    
+                <div class="card-body d-flex flex-column">
                     <!-- Nome -->
-                    <h5 class="card-title">{{ product.produto }}</h5>
+                    <h5 class="card-title fw-semibold">{{ product.produto }}</h5>
 
                     <!-- Descrição -->
-                    <p class="card-text text-muted">
+                    <p class="card-text text-muted flex-grow-1" style="font-size: 0.9rem;">
                         {{ product.descricao|default:"Sem descrição cadastrada." }}
                     </p>
 
                     <!-- Preço -->
-                    <p class="fw-bold">
+                    <p class="fw-bold text-primary mb-3" style="font-size: 1.1rem;">
                         R$ {{ product.valor }}
                     </p>
 
                     <!-- Botão -->
-                    <a href="#" class="btn btn-dark w-100">
+                    <a href="#" class="btn btn-dark w-100 fw-bold" 
+                       style="transition: transform 0.2s, background-color 0.2s;"
+                       onmouseover="this.style.backgroundColor='#444'; this.style.transform='scale(1.05)';"
+                       onmouseout="this.style.backgroundColor='#000'; this.style.transform='scale(1)';">
                         Comprar
                     </a>
-
                 </div>
 
             </div>
@@ -52,9 +53,10 @@
     </div>
 
     {% else %}
-    <p class="text-center text-muted mt-5">Nenhum produto em promoção no momento.</p>
+    <p class="text-center text-muted mt-5" style="font-size: 1.1rem;">
+        Nenhum produto em promoção no momento.
+    </p>
     {% endif %}
 
 </div>
-
 {% endblock %}
